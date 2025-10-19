@@ -1650,19 +1650,21 @@ body {
     function spawnHeart(){
       const i = document.createElement('i');
       i.innerText = '❤';
-      const spreadRange = isMobile ? 80 : 120;
-      i.style.left = (Math.random()*spreadRange*2 - spreadRange) + 'px';
+      const spreadRange = isMobile ? 40 : 60; // Giảm phạm vi để tập trung hơn ở giữa
+      i.style.left = (50 + Math.random()*spreadRange*2 - spreadRange) + '%'; // Sử dụng phần trăm và căn giữa
+      i.style.marginLeft = '-'+(10 + Math.random()*(isMobile ? 10 : 14))+'px'; // Căn giữa trái tim bằng margin-left
       i.style.fontSize = (10 + Math.random()*(isMobile ? 20 : 28)) + 'px';
-      i.style.transform = `translate3d(0,0,0) rotate(${Math.random()*40-20}deg)`;
+      i.style.transform = `rotate(${Math.random()*40-20}deg)`;
       i.style.opacity = 0.9 + Math.random()*0.1;
       i.style.color = '#ff69b4';
       floatContainer.appendChild(i);
       const duration = 3500 + Math.random()*2600;
-      i.style.transition = `transform ${duration}ms cubic-bezier(.2,.8,.2,1), opacity ${duration}ms linear`;
+      i.style.transition = `transform ${duration}ms cubic-bezier(.2,.8,.2,1), opacity ${duration}ms linear, top ${duration}ms ease-out`;
+      i.style.top = '100%'; // Bắt đầu từ dưới cùng
       requestAnimationFrame(()=>{
-        const moveRange = isMobile ? 80 : 160;
-        i.style.transform = `translate3d(${(Math.random()*moveRange-moveRange/2)}px,${- (280 + Math.random()*180)}px,0) rotate(${Math.random()*40-20}deg)`;
+        i.style.transform = `translateY(-${280 + Math.random()*180}px) rotate(${Math.random()*40-20}deg)`;
         i.style.opacity = '0';
+        i.style.top = '-20%'; // Kết thúc ở trên cùng
       });
       setTimeout(()=>{ i.remove(); }, duration+50);
     }
